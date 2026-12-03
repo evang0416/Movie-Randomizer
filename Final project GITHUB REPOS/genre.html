@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Your Genre</title>
+    <link rel="stylesheet" href="genre.css">
+</head>
+
+<body>
+
+    <div class="hero">
+
+        <a href="welcome.html" class="back-btn">‹</a>
+
+        <div class="heading">
+            <h1>CHOOSE YOUR GENRE</h1>
+            <p>Select the type of movie you want to watch!</p>
+        </div>
+
+        <div class="genre-container">
+
+            <label class="genre-card">
+                <input type="radio" name="genre" value="Superhero">
+                <img src="./images/socially_img/SUPERHERO POSTER.png" alt="Superhero Poster">
+                <h2>SUPERHERO</h2>
+            </label>
+
+            <label class="genre-card">
+                <input type="radio" name="genre" value="Romance">
+                <img src="./images/socially_img/Romance_Poster.webp" alt="Romance Poster">
+                <h2>ROMANCE</h2>
+            </label>
+
+            <label class="genre-card">
+                <input type="radio" name="genre" value="Horror">
+                <img src="./images/socially_img/Horror_Poster.webp" alt="Horror Poster">
+                <h2>HORROR</h2>
+            </label>
+
+            <label class="genre-card">
+                <input type="radio" name="genre" value="Comedy">
+                <img src="./images/socially_img/COMEDYPOSTER.png" alt="Comedy Poster">
+                <h2>COMEDY</h2>
+            </label>
+
+        </div>
+
+        <button class="select-btn" onclick="selectGenre()">Select Genre</button>
+
+    </div>
+
+    <script>
+        function selectGenre() {
+            let selected = document.querySelector('input[name="genre"]:checked');
+
+            if (selected) {
+                localStorage.setItem("selectedGenre", selected.value);
+                window.location.href = "mood.html";
+            } else {
+                alert("Please select a genre first!");
+            }
+        }
+    </script>
+
+</body>
+</html>
+
