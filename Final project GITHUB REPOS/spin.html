@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spin for a Movie</title>
+    <link rel="stylesheet" href="spin.css">
+</head>
+
+<body>
+
+    <div class="hero">
+
+        <a href="genre.html" class="back-btn">‹</a>
+
+        <div class="heading">
+            <h1>LET'S FIND YOUR MOVIE!</h1>
+            <p id="genre-heading">SPINNING FOR MOVIES</p>
+        </div>
+
+        <div class="spinner-section">
+
+            <div class="pointer"></div>
+
+            <div class="wheel" id="wheel">
+                <div class="movie-slot slot-one">MOVIE 1</div>
+                <div class="movie-slot slot-two">MOVIE 2</div>
+                <div class="movie-slot slot-three">MOVIE 3</div>
+                <div class="movie-slot slot-four">MOVIE 4</div>
+            </div>
+
+        </div>
+
+        <button class="spin-btn" id="spin-btn" onclick="spinWheel()">
+            SPIN!
+        </button>
+
+        <div class="result" id="result">
+            <h2>READY TO SPIN?</h2>
+            <p>Your movie selection will appear here!</p>
+        </div>
+
+    </div>
+
+    <script>
+        const selectedGenre = localStorage.getItem("selectedGenre");
+
+        if (selectedGenre) {
+            document.getElementById("genre-heading").textContent =
+                "SPINNING FOR " + selectedGenre.toUpperCase() + " MOVIES";
+        }
+
+        let rotation = 0;
+
+        function spinWheel() {
+
+            const wheel = document.getElementById("wheel");
+            const button = document.getElementById("spin-btn");
+            const result = document.getElementById("result");
+
+            button.disabled = true;
+            result.innerHTML = "<h2>SPINNING...</h2><p>Good luck!</p>";
+
+            const selectedSlot = Math.floor(Math.random() * 4);
+
+const targetRotation = 315 - (selectedSlot * 90);
+
+const extraRotation =
+    (targetRotation - (rotation % 360) + 360) % 360;
+
+rotation += (360 * 5) + extraRotation;
+            wheel.style.transform = "rotate(" + rotation + "deg)";
+
+            setTimeout(function() {
+                result.innerHTML =
+                    "<h2>MOVIE SLOT " + (selectedSlot + 1) + " SELECTED!</h2>" +
+                    "<p>Your movie title will appear here once we add the movie list.</p>";
+
+                button.disabled = false;
+            }, 4500);
+        }
+    </script>
+
+</body>
+</html>
