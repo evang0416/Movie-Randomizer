@@ -1,0 +1,131 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #030526;
+}
+
+.hero {
+    width: 100%;
+    min-height: 100vh;
+    padding: 35px 8%;
+    background: linear-gradient(135deg, #252044, #080b48, #020426);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.back-btn {
+    align-self: flex-start;
+    text-decoration: none;
+    color: white;
+    background: #333b65;
+    border: 1px solid #777f9d;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+}
+
+.heading {
+    text-align: center;
+    color: white;
+    margin: 25px 0 35px;
+}
+
+.heading h1 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.heading p {
+    color: #c5d8ff;
+    font-size: 18px;
+}
+
+.genre-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    width: 100%;
+    max-width: 1050px;
+}
+
+.genre-card {
+    background: #10164d;
+    padding: 12px;
+    border-radius: 15px;
+    text-align: center;
+    color: white;
+    cursor: pointer;
+    border: 3px solid transparent;
+}
+
+.genre-card input {
+    display: none;
+}
+
+.genre-card img {
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.genre-card h2 {
+    font-size: 18px;
+    margin: 15px 0 8px;
+}
+
+.genre-card:has(input:checked) {
+    border-color: #91ccff;
+    background: #18266c;
+}
+
+.select-btn {
+    margin-top: 40px;
+    padding: 16px 65px;
+    background: #91ccff;
+    color: #05072f;
+    border: none;
+    border-radius: 35px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.select-btn:hover {
+    background: white;
+}
+
+@media (max-width: 800px) {
+    .genre-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .genre-card img {
+        height: 230px;
+    }
+}
+
+@media (max-width: 450px) {
+    .genre-container {
+        gap: 12px;
+    }
+
+    .genre-card img {
+        height: 180px;
+    }
+
+    .heading h1 {
+        font-size: 25px;
+    }
+}
